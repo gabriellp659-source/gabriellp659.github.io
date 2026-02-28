@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NOVA — Tienda</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <!-- Hoja de estilos externa -->
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <!-- ══════════════════════════════
+       NAVEGACIÓN
+  ══════════════════════════════ -->
+  <nav>
+    <div class="logo">NOVA</div>
+    <ul>
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#categorias">Categorías</a></li>
+      <li><a href="#ofertas">Ofertas</a></li>
+      <li><a href="#">Contacto</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="cart-btn" id="cartBtn">
+        🛒 Carrito <span id="cartCount">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════
+       HERO / PORTADA
+  ══════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+
+    <div class="hero-content">
+      <span class="hero-tag">✦ Nueva colección 2025</span>
+      <h1>Diseño que<br/><em>inspira</em> cada día</h1>
+      <p>Productos cuidadosamente seleccionados para quienes aprecian la calidad, el estilo y la innovación en cada detalle.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="scrollTo('#productos')">Ver colección</button>
+        <button class="btn-ghost"   onclick="scrollTo('#ofertas')">Ver ofertas</button>
+      </div>
+    </div>
+
+    <!-- Tarjetas decorativas flotantes -->
+    <div class="hero-deco">
+      <div class="deco-card">
+        <span class="deco-icon">⭐</span>
+        <div>
+          <div class="deco-label">Calificación</div>
+          <div class="deco-val">4.9 / 5.0</div>
+        </div>
+      </div>
+      <div class="deco-card">
+        <span class="deco-icon">📦</span>
+        <div>
+          <div class="deco-label">Envío gratis</div>
+          <div class="deco-val">desde $50</div>
+        </div>
+      </div>
+      <div class="deco-card">
+        <span class="deco-icon">🔄</span>
+        <div>
+          <div class="deco-label">Devolución</div>
+          <div class="deco-val">30 días</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       CATEGORÍAS
+  ══════════════════════════════ -->
+  <section class="categories" id="categorias">
+    <div class="section-header">
+      <h2>Categorías</h2>
+      <p>Encuentra exactamente lo que buscas</p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card"><div class="cat-icon">💻</div><div class="cat-name">Tecnología</div><div class="cat-count">48 productos</div></div>
+      <div class="cat-card"><div class="cat-icon">👗</div><div class="cat-name">Moda</div><div class="cat-count">112 productos</div></div>
+      <div class="cat-card"><div class="cat-icon">🏠</div><div class="cat-name">Hogar</div><div class="cat-count">75 productos</div></div>
+      <div class="cat-card"><div class="cat-icon">🎧</div><div class="cat-name">Audio</div><div class="cat-count">29 productos</div></div>
+      <div class="cat-card"><div class="cat-icon">📚</div><div class="cat-name">Libros</div><div class="cat-count">200+ productos</div></div>
+      <div class="cat-card"><div class="cat-icon">🌿</div><div class="cat-name">Bienestar</div><div class="cat-count">60 productos</div></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       PRODUCTOS DESTACADOS
+       (los productos se generan dinámicamente desde script.js)
+  ══════════════════════════════ -->
+  <section id="productos">
+    <div class="section-header">
+      <h2>Productos Destacados</h2>
+      <p>Lo más elegido por nuestra comunidad</p>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+
+  <!-- ══════════════════════════════
+       BANNER DE OFERTA + CUENTA REGRESIVA
+  ══════════════════════════════ -->
+  <div class="promo-banner" id="ofertas">
+    <div>
+      <h3>Oferta de <span>temporada</span></h3>
+      <p>Hasta 40% de descuento en productos seleccionados. ¡Solo por tiempo limitado!</p>
+      <button class="btn-primary" style="margin-top:1.2rem">Ver todas las ofertas</button>
+    </div>
+    <div class="countdown" id="countdown">
+      <div class="count-box"><div class="count-num" id="hours">00</div><div class="count-label">HORAS</div></div>
+      <div class="count-box"><div class="count-num" id="mins">00</div><div class="count-label">MINS</div></div>
+      <div class="count-box"><div class="count-num" id="secs">00</div><div class="count-label">SEGS</div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       PIE DE PÁGINA
+  ══════════════════════════════ -->
+  <footer>
+    <div>
+      <div class="footer-logo">NOVA</div>
+      <p>© 2025 NOVA Store. Todos los derechos reservados.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#">Términos</a>
+      <a href="#">Privacidad</a>
+      <a href="#">Soporte</a>
+      <a href="#">Instagram</a>
+    </div>
+  </footer>
+
+  <!-- Notificación de carrito -->
+  <div id="toast">✓ Producto añadido al carrito</div>
+
+  <!-- Script externo -->
+  <script src="script.js"></script>
+
+</body>
+</html>
